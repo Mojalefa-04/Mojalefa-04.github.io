@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojalefa Mokhathi — Data Science Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #16161f;
+            --bg-hover: #1e1e2e;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: rgba(148, 163, 184, 0.1);
+            --gradient-1: #6366f1;
+            --gradient-2: #a855f7;
+            --gradient-3: #ec4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero-badge i {
+            color: var(--success);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2), var(--gradient-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .skill-card i {
+            font-size: 1.5rem;
+            color: var(--accent-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--bg-secondary);
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .project-header {
+            padding: 2.5rem 2.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .project-meta {
+            flex: 1;
+        }
+
+        .project-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            font-size: 1rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .project-link.primary {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+        }
+
+        .project-link.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .project-link.secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .project-link.secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .project-body {
+            padding: 2rem 2.5rem;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .metric-box .metric-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-box .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+        }
+
+        .insight-item i {
+            color: var(--accent-light);
+            margin-top: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        .insight-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .insight-item strong {
+            color: var(--text-primary);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Project 1 Specific - Table */
+        .rfm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .rfm-table th {
+            background: var(--bg-secondary);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rfm-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .rfm-table tr:hover td {
+            background: var(--bg-hover);
+        }
+
+        .rfm-table .segment-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .rfm-table .highlight {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .alert-box {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .alert-box i {
+            color: var(--danger);
+            margin-top: 0.2rem;
+        }
+
+        .alert-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .alert-box strong {
+            color: var(--danger);
+        }
+
+        /* Project 2 Specific - Recommendations */
+        .recommendations-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendations-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .recommendations-list li:last-child {
+            border-bottom: none;
+        }
+
+        .recommendations-list .num {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Project 3 Specific - Funnel */
+        .funnel-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .funnel-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .funnel-bar {
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .funnel-bar.sent { background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2)); width: 100%; }
+        .funnel-bar.engaged { background: linear-gradient(90deg, var(--gradient-2), var(--gradient-3)); width: 5%; }
+        .funnel-bar.converted { background: linear-gradient(90deg, var(--success), #16a34a); width: 5%; }
+
+        .funnel-label {
+            min-width: 100px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .contact-link i {
+            color: var(--accent-light);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: var(--danger);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                padding: 1.5rem 1.5rem 0;
+            }
+
+            .project-body {
+                padding: 1.5rem;
+            }
+
+            .metrics-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .contact-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav, .hero-bg, .hero-cta, .contact-links {
+                display: none !important;
+            }
+            .hero {
+                min-height: auto;
+                padding: 2rem;
+            }
+            section {
+                padding: 2rem;
+                page-break-inside: avoid;
+            }
+            .project-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">MM.</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle-check"></i>
+                Available for Junior Data Science Roles & Internships
+            </div>
+            <h1>
+                Hi, I'm <span class="gradient-text">Mojalefa Mokhathi</span>
+            </h1>
+            <p class="hero-subtitle">
+                Data Scientist & Analyst specializing in customer analytics, 
+                retention strategies, and business intelligence dashboards that drive revenue decisions.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    View Projects
+                </a>
+                <a href="https://github.com/Mojalefa-04" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">11</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">15K+</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Tech Stacks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Turning Data Into <span class="gradient-text">Actionable Insights</span></h2>
+                <p class="section-desc">
+                    Recent graduate passionate about leveraging data to solve real business problems 
+                    across customer analytics, marketing optimization, and revenue intelligence.
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <h3>What I Bring to the Table</h3>
+                    <p>
+                        I specialize in end-to-end data analytics — from raw data exploration to 
+                        interactive dashboards and strategic recommendations. My projects span customer 
+                        retention analysis, marketing funnel optimization, and sales performance analytics, 
+                        all built with production-ready tools and methodologies.
+                    </p>
+                    <p>
+                        I'm comfortable working across the full analytics stack: SQL for data querying, 
+                        Python for analysis and visualization, Tableau and Streamlit for dashboards, and 
+                        statistical methods for deriving actionable business insights.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">DuckDB</span>
+                        <span class="skill-tag">Plotly</span>
+                        <span class="skill-tag">Matplotlib</span>
+                        <span class="skill-tag">Seaborn</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Streamlit</span>
+                        <span class="skill-tag">Cohort Analysis</span>
+                        <span class="skill-tag">RFM Analysis</span>
+                        <span class="skill-tag">CLV Modeling</span>
+                        <span class="skill-tag">A/B Testing</span>
+                    </div>
+                </div>
+                <div class="skills-grid reveal">
+                    <div class="skill-card">
+                        <i class="fas fa-database"></i>
+                        <h4>Data Engineering</h4>
+                        <p>ETL pipelines, data cleaning, and multi-source integration with Pandas and SQL</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Statistical Analysis</h4>
+                        <p>Hypothesis testing, correlation analysis, and predictive modeling</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Customer Analytics</h4>
+                        <p>Churn prediction, cohort retention, RFM segmentation, and CLV calculation</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-desktop"></i>
+                        <h4>Dashboard Development</h4>
+                        <p>Interactive visualizations with Streamlit, Plotly, and Tableau</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Featured Work</span>
+                <h2 class="section-title">Projects That <span class="gradient-text">Drive Impact</span></h2>
+                <p class="section-desc">
+                    Eleven projects demonstrating skills across SQL, Python, data engineering, business analytics, 
+                    statistical analysis, business intelligence, and data visualization.
+                </p>
+            </div>
+
+            <!-- Project 1: Business Sales Performance -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 01</div>
+                        <h3 class="project-title">Business Sales Performance Analytics</h3>
+                        <p class="project-desc">
+                            Comprehensive analysis of £8.3M+ in sales data covering revenue trends, 
+                            product performance, RFM customer segmentation, and regional distribution 
+                            with an interactive Tableau dashboard.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://public.tableau.com/views/SalesPerfomanceDashboard_17743468240840/SalesPerformaceDashboard?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" class="project-link primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            Dashboard
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i>
+                            Code
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">£8.3M+</div>
+                            <div class="metric-label">Total Revenue</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">4,322</div>
+                            <div class="metric-label">Total Customers</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">£1.13M</div>
+                            <div class="metric-label">Peak Month (Nov)</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">81.5%</div>
+                            <div class="metric-label">UK Market Share</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 1rem; font-size: 1.1rem;">📊 RFM Customer Segmentation</h4>
+                    <div style="overflow-x: auto;">
+                        <table class="rfm-table">
+                            <thead>
+                                <tr>
+                                    <th>Segment</th>
+                                    <th>Customers</th>
+                                    <th>Revenue</th>
+                                    <th>Avg Value</th>
+                                    <th>Strategy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="segment-name">🏆 Champions</td>
+                                    <td class="highlight">840 (19.4%)</td>
+                                    <td class="highlight">£5.4M (65.4%)</td>
+                                    <td>£6,474</td>
+                                    <td>Reward & retain</td>
+                                </tr>
+                                <tr>
+                                    <td class="segment-name">❌ Lost</td>
+                                    <td>2,030 (47.0%)</td>
+                                    <td>£1.1M (12.7%)</td>
+                                    <td>£520</td>
+                                    <td>Win-back campaigns</td>
+                                </tr>
+                                <tr>
+                                    <td class="segment-name">💎 Loyal Customers</td>
+                                    <td>430 (10.0%)</td>
+                                    <td>£937K (11.3%)</td>
+                                    <td>£2,179</td>
+                                    <td>Upsell opportunities</td>
+                                </tr>
+                                <tr>
+                                    <td class="segment-name">⚠️ Cannot Lose Them</td>
+                                    <td>362 (8.4%)</td>
+                                    <td>£522K (6.3%)</td>
+                                    <td>£1,442</td>
+                                    <td>Immediate attention</td>
+                                </tr>
+                                <tr>
+                                    <td class="segment-name">🆕 New Customers</td>
+                                    <td>205 (4.7%)</td>
+                                    <td>£124K (1.5%)</td>
+                                    <td>£605</td>
+                                    <td>Onboarding & nurture</td>
+                                </tr>
+                                <tr>
+                                    <td class="segment-name">🚨 At Risk</td>
+                                    <td class="highlight" style="color: var(--danger);">61 (1.4%)</td>
+                                    <td>£89K (1.1%)</td>
+                                    <td>£1,459</td>
+                                    <td><strong style="color: var(--danger);">URGENT: Retention</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="alert-box">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <p><strong>Critical Alert:</strong> 61 customers are flagged as "At Risk" — previously engaged customers who haven't purchased recently. Immediate intervention recommended to prevent churn and protect £89K in revenue.</p>
+                    </div>
+
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <i class="fas fa-arrow-trend-up"></i>
+                            <p><strong>Revenue Peak:</strong> November 2011 hit £1.13M — identifying seasonal patterns for inventory and marketing planning.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-globe"></i>
+                            <p><strong>Market Concentration:</strong> UK dominates at 81.5% — opportunity to diversify into underperforming regions.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-crown"></i>
+                            <p><strong>Champions Drive Value:</strong> Top 19.4% of customers generate 65.4% of total revenue.</p>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Seaborn</span>
+                        <span class="tech-tag">Tableau</span>
+                        <span class="tech-tag">RFM Analysis</span>
+                        <span class="tech-tag">Customer Segmentation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: RavenStack -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 02</div>
+                        <h3 class="project-title">RavenStack — Customer Retention Analysis Dashboard</h3>
+                        <p class="project-desc">
+                            End-to-end retention analysis for a SaaS business using Streamlit, Plotly, 
+                            and DuckDB. Built an interactive dashboard with 5 tabs, 17 charts, and 
+                            actionable churn prevention strategies.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://mojalefa-04-fut-ravenstack-dashboardravenstack-dashboard-q4thtm.streamlit.app/" class="project-link primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            Live Demo
+                        </a>
+                        <a href="https://github.com/Mojalefa-04/FUTURE_DS_02" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i>
+                            Code
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">22%</div>
+                            <div class="metric-label">Churn Rate</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">$2.35M</div>
+                            <div class="metric-label">Lost MRR</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">170d</div>
+                            <div class="metric-label">Avg Lifetime (Active)</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">85.4%</div>
+                            <div class="metric-label">Partner Retention</div>
+                        </div>
+                    </div>
+
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <i class="fas fa-magnifying-glass-chart"></i>
+                            <p><strong>#1 Churn Driver:</strong> Feature gaps account for 19% of all churn reasons — the highest single factor.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-handshake"></i>
+                            <p><strong>Best Channel:</strong> Partner referrals achieve 85.4% retention vs. 69.8% for events — a 15.6pp gap.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-location-dot"></i>
+                            <p><strong>Geographic Risk:</strong> Germany churns at 32%, nearly 1.5× the global average — needs DACH-specific program.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-headset"></i>
+                            <p><strong>Support Signal:</strong> Churned customers had 22% more support escalations — early warning indicator.</p>
+                        </div>
+                    </div>
+
+                    <h4 style="margin: 1.5rem 0 1rem; font-size: 1.1rem;">🎯 Top Strategic Recommendations</h4>
+                    <ol class="recommendations-list">
+                        <li>
+                            <span class="num">1</span>
+                            <span><strong>Fix Feature Gaps</strong> — Run user research with at-risk accounts to close the #1 churn driver</span>
+                        </li>
+                        <li>
+                            <span class="num">2</span>
+                            <span><strong>Deploy Churn Risk Scoring</strong> — Catch at-risk customers 30 days before cancellation using support ticket patterns</span>
+                        </li>
+                        <li>
+                            <span class="num">3</span>
+                            <span><strong>Invest in Partner Channel</strong> — Lowest churn source at 14.6% vs. 30.2% for events</span>
+                        </li>
+                        <li>
+                            <span class="num">4</span>
+                            <span><strong>DACH Success Program</strong> — Germany's 32% churn rate demands localized onboarding and support</span>
+                        </li>
+                        <li>
+                            <span class="num">5</span>
+                            <span><strong>Post-Escalation Outreach</strong> — Proactive follow-up after support escalations to prevent churn</span>
+                        </li>
+                    </ol>
+
+                    <div class="tech-stack" style="margin-top: 1.5rem;">
+                        <span class="tech-tag">Python 3.13</span>
+                        <span class="tech-tag">Streamlit</span>
+                        <span class="tech-tag">Plotly</span>
+                        <span class="tech-tag">DuckDB</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Cohort Analysis</span>
+                        <span class="tech-tag">CLV Metrics</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Marketing & Customer Support -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 03</div>
+                        <h3 class="project-title">Marketing & Customer Support Analytics Dashboard</h3>
+                        <p class="project-desc">
+                            Comprehensive analytics tracking 280K+ marketing touches across campaigns, 
+                            channels, and customer segments. Includes funnel analysis, support ticket 
+                            resolution metrics, and strategic recommendations for a simulated FMCG brand.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://public.tableau.com/app/profile/mojalefa.progress.mokhathi/viz/MarketingFunnelConversionPermanceDashboard/Dashboard1" class="project-link primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            Dashboard
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i>
+                            Code
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">280K</div>
+                            <div class="metric-label">Marketing Touches</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">5.03%</div>
+                            <div class="metric-label">Conversion Rate</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">73%</div>
+                            <div class="metric-label">Active Customers</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">4.3/5</div>
+                            <div class="metric-label">Avg CSAT</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 1rem; font-size: 1.1rem;">📈 Marketing Funnel Performance</h4>
+                    <div class="funnel-visual">
+                        <div class="funnel-step">
+                            <span class="funnel-label">Sent</span>
+                            <div class="funnel-bar sent">280,103 (100%)</div>
+                        </div>
+                        <div class="funnel-step">
+                            <span class="funnel-label">Engaged</span>
+                            <div class="funnel-bar engaged">13,936 (5.0%)</div>
+                        </div>
+                        <div class="funnel-step">
+                            <span class="funnel-label">Converted</span>
+                            <div class="funnel-bar converted">14,089 (5.0%)</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                        <i class="fas fa-lightbulb" style="color: var(--warning);"></i> 
+                        <strong>Key Insight:</strong> 50.3% click-to-convert rate shows strong post-click performance, 
+                        but the 90% ignore rate is the critical bottleneck.
+                    </p>
+
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <i class="fas fa-bullhorn"></i>
+                            <p><strong>Retention > Acquisition:</strong> Retention campaigns (Health Bundle, Subscribe & Save) outperform acquisition campaigns in conversion.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-mobile-screen"></i>
+                            <p><strong>Push Efficiency:</strong> Push notifications deliver the highest conversion rate — opportunity to increase volume.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-envelope"></i>
+                            <p><strong>Email Opportunity:</strong> 90.2% ignore rate on email — A/B testing subject lines and creative is critical.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-truck-fast"></i>
+                            <p><strong>Support Priority:</strong> Delivery delays are the #1 issue (367 tickets) — root cause analysis needed.</p>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Seaborn</span>
+                        <span class="tech-tag">Tableau</span>
+                        <span class="tech-tag">Funnel Analysis</span>
+                        <span class="tech-tag">Customer Segmentation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Employee Absenteeism Prediction -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 04</div>
+                        <h3 class="project-title">Employee Absenteeism Prediction Model</h3>
+                        <p class="project-desc">
+                            End-to-end machine learning pipeline predicting whether an employee will be 
+                            absent for >3 hours. Built a reusable prediction module with Logistic Regression, 
+                            deployed outputs to Tableau for business visualization.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://public.tableau.com/app/profile/mojalefa.progress.mokhathi/vizzes" class="project-link primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            Tableau Viz
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i>
+                            Code
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">LR</div>
+                            <div class="metric-label">Model Type</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">>50%</div>
+                            <div class="metric-label">Serious Disease Risk</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">30-40</div>
+                            <div class="metric-label">Low-Risk Age Group</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">Pickle</div>
+                            <div class="metric-label">Deployed Module</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 1rem; font-size: 1.1rem;">🤖 Model Pipeline</h4>
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <i class="fas fa-broom"></i>
+                            <p><strong>Data Preprocessing:</strong> Cleaned raw absenteeism data, handled categorical variables, and engineered features ready for ML modeling.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-brain"></i>
+                            <p><strong>Model Development:</strong> Built a Logistic Regression classifier generating binary predictions and probability scores for each employee.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-cube"></i>
+                            <p><strong>Reusable Module:</strong> Packaged preprocessing + ML pipeline into a deployable Pickle module for production inference.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-chart-pie"></i>
+                            <p><strong>Tableau Integration:</strong> Exported predictions and probabilities into Tableau Public for interactive business exploration.</p>
+                        </div>
+                    </div>
+
+                    <h4 style="margin: 1.5rem 0 1rem; font-size: 1.1rem;">📊 Key Predictive Findings</h4>
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <i class="fas fa-heart-pulse" style="color: var(--danger);"></i>
+                            <p><strong>Serious Disease (Reason 1):</strong> Probability of excessive absenteeism <strong style="color: var(--danger);">> 50%</strong> — highest risk category requiring HR attention.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-baby" style="color: var(--text-muted);"></i>
+                            <p><strong>Pregnancy Related (Reason 2):</strong> No meaningful impact on absenteeism probability — counter to common assumptions.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-virus" style="color: var(--warning);"></i>
+                            <p><strong>Symptoms of Disease (Reason 3):</strong> Mixed probability distribution — some cases spike above threshold, others stay low.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-droplet" style="color: var(--success);"></i>
+                            <p><strong>Light Reasons (Reason 4):</strong> Blood donation, etc. show probability <strong style="color: var(--success);">< 50%</strong> — minimal operational risk.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-bus"></i>
+                            <p><strong>Transportation Cost:</strong> Higher commute expenses correlate with increased absenteeism probability — potential wellness/remote-work intervention target.</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-cake-candles"></i>
+                            <p><strong>Age Factor:</strong> Employees aged <strong>30–40</strong> show average probability below 50% — the most reliable attendance cohort.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-box" style="background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.2);">
+                        <i class="fas fa-briefcase" style="color: var(--success);"></i>
+                        <p><strong style="color: var(--success);">Business Impact:</strong> This model enables HR teams to anticipate operational disruptions, improve workforce planning, and enhance productivity through proactive, data-driven decision-making — identifying at-risk employees before absences occur.</p>
+                    </div>
+
+                    <div class="tech-stack" style="margin-top: 1.5rem;">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Jupyter Notebook</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Logistic Regression</span>
+                        <span class="tech-tag">Pickle</span>
+                        <span class="tech-tag">Tableau Public</span>
+                        <span class="tech-tag">ML Pipeline</span>
+                        <span class="tech-tag">Feature Engineering</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 05: Chinook SQL Analysis -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 05</div>
+                        <h3 class="project-title">Chinook Database — SQL & Data Querying</h3>
+                        <p class="project-desc">
+                            Relational database analysis using SQL to explore customer purchasing behaviour,
+                            revenue, products, genres, and customer value through joins, subqueries,
+                            window functions, and query optimization.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="WEEK3_CHINNOK_SQL_REPORT(1).docx" class="project-link primary">
+                            <i class="fas fa-file-alt"></i> View Report
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">59</div>
+                            <div class="metric-label">Customers</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">$2.33K</div>
+                            <div class="metric-label">Total Revenue</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">3,503</div>
+                            <div class="metric-label">Tracks</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-chart-line"></i><p><strong>Top market:</strong> USA generated the highest revenue.</p></div>
+                        <div class="insight-item"><i class="fas fa-music"></i><p><strong>Top genre:</strong> Rock had the largest catalogue.</p></div>
+                        <div class="insight-item"><i class="fas fa-user-tie"></i><p><strong>Top customer:</strong> Helena Holý had the highest recorded spending.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">SQL</span><span class="tech-tag">Joins</span><span class="tech-tag">Subqueries</span>
+                        <span class="tech-tag">Window Functions</span><span class="tech-tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 06: Sales SQL Analysis -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 06</div>
+                        <h3 class="project-title">Sales Data — Advanced SQL Business Analysis</h3>
+                        <p class="project-desc">
+                            PostgreSQL analysis of sales transactions to identify revenue trends, product-line
+                            performance, customer behaviour, geographic markets, and high-value customers using
+                            aggregation, subqueries, window functions, and query optimization.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="WEEK3_SDS_SQL_REPORT(1).docx" class="project-link primary">
+                            <i class="fas fa-file-alt"></i> View Report
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">$10.03M</div>
+                            <div class="metric-label">Total Revenue</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">2,823</div>
+                            <div class="metric-label">Orders</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">$3.55K</div>
+                            <div class="metric-label">Average Sale</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">$14.08K</div>
+                            <div class="metric-label">Highest Sale</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-car"></i><p><strong>Top product line:</strong> Classic Cars generated almost 40% of revenue.</p></div>
+                        <div class="insight-item"><i class="fas fa-globe"></i><p><strong>Top market:</strong> USA led revenue and order volume.</p></div>
+                        <div class="insight-item"><i class="fas fa-users"></i><p><strong>Top customer:</strong> Euro Shopping Channel generated over $912K.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">SQL</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Aggregations</span>
+                        <span class="tech-tag">Window Functions</span><span class="tech-tag">Query Optimization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 07: Superstore Analysis -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 07</div>
+                        <h3 class="project-title">Superstore — Business Intelligence & Visualization</h3>
+                        <p class="project-desc">
+                            Exploratory business analysis of the Sample Superstore dataset covering sales,
+                            profit, orders, regions, categories, customer segments, shipping modes, products,
+                            states, and the relationship between discounts and profit.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="WEEK4(2).ipynb" class="project-link primary">
+                            <i class="fas fa-book-open"></i> View Notebook
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">EDA</div>
+                            <div class="metric-label">Workflow</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">KPIs</div>
+                            <div class="metric-label">Business Metrics</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">10</div>
+                            <div class="metric-label">Top Products/States</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-chart-bar"></i><p><strong>Analysis:</strong> Sales and profit were examined across regions, categories and segments.</p></div>
+                        <div class="insight-item"><i class="fas fa-box"></i><p><strong>Product analysis:</strong> Top products and sub-categories were identified.</p></div>
+                        <div class="insight-item"><i class="fas fa-percent"></i><p><strong>Profitability:</strong> Discount versus profit and category profitability were explored.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Matplotlib</span><span class="tech-tag">EDA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 08: Bank Marketing -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 08</div>
+                        <h3 class="project-title">Bank Marketing — Customer Subscription Analytics</h3>
+                        <p class="project-desc">
+                            Business analytics case study examining term-deposit subscription behaviour across
+                            customer demographics, contact methods, previous campaign outcomes, and campaign timing,
+                            with actionable recommendations for customer targeting.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="BANK MARKETING BUSINESS ANALYTICS CASE STUDY.docx" class="project-link primary">
+                            <i class="fas fa-file-alt"></i> View Report
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">11,162</div>
+                            <div class="metric-label">Customers</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">47.4%</div>
+                            <div class="metric-label">Subscription Rate</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">91.3%</div>
+                            <div class="metric-label">Previous Success Rate</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">54.3%</div>
+                            <div class="metric-label">Top Contact Rate</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-user-check"></i><p><strong>Strongest signal:</strong> Previous successful campaign outcomes were associated with a 91.3% subscription rate.</p></div>
+                        <div class="insight-item"><i class="fas fa-briefcase"></i><p><strong>Segmentation:</strong> Student had the highest observed job-level rate at 74.7%.</p></div>
+                        <div class="insight-item"><i class="fas fa-bullseye"></i><p><strong>Business use:</strong> Findings support evidence-based customer segmentation and controlled campaign testing.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">EDA</span><span class="tech-tag">Business Analytics</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 09: AAPL -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 09</div>
+                        <h3 class="project-title">AAPL — Advanced Python Time-Series Analysis</h3>
+                        <p class="project-desc">
+                            Five-year historical analysis of Apple stock data using Pandas and yfinance,
+                            combining data cleaning, resampling, feature engineering, moving averages,
+                            daily returns, and rolling volatility to study price trends and market activity.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="Week_6_AAPL_Report.docx" class="project-link primary">
+                            <i class="fas fa-file-alt"></i> View Report
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">1,254</div>
+                            <div class="metric-label">Trading Days</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">+131.33%</div>
+                            <div class="metric-label">Overall Return</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">1.75%</div>
+                            <div class="metric-label">Daily Volatility</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">6</div>
+                            <div class="metric-label">Visualizations</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-arrow-trend-up"></i><p><strong>Long-term trend:</strong> Closing price increased from $145.64 to $336.91 over the period.</p></div>
+                        <div class="insight-item"><i class="fas fa-chart-area"></i><p><strong>Volatility:</strong> Daily returns showed meaningful short-term variation around the broader upward trend.</p></div>
+                        <div class="insight-item"><i class="fas fa-clock"></i><p><strong>Time series:</strong> Monthly/yearly resampling and rolling features were used to study changing behaviour.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">yfinance</span>
+                        <span class="tech-tag">Time Series</span><span class="tech-tag">Feature Engineering</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 10: Weather ETL -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 10</div>
+                        <h3 class="project-title">Weather ETL Pipeline — OpenWeather API</h3>
+                        <p class="project-desc">
+                            Reproducible ETL pipeline that extracts current weather observations for Johannesburg,
+                            Cape Town, and Durban, transforms nested JSON into a structured Pandas dataset,
+                            loads the result to CSV, and generates comparison insights.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="README(3).md" class="project-link primary">
+                            <i class="fas fa-file-code"></i> View Project
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Cities</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">ETL</div>
+                            <div class="metric-label">Pipeline</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">JSON → CSV</div>
+                            <div class="metric-label">Data Flow</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-cloud-download-alt"></i><p><strong>Extract:</strong> Current weather data is collected through the OpenWeather API.</p></div>
+                        <div class="insight-item"><i class="fas fa-filter"></i><p><strong>Transform:</strong> Nested JSON is flattened, cleaned, typed, and timestamped.</p></div>
+                        <div class="insight-item"><i class="fas fa-database"></i><p><strong>Load:</strong> Processed observations are stored as a reusable CSV dataset.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">Requests</span>
+                        <span class="tech-tag">Matplotlib</span><span class="tech-tag">OpenWeather API</span><span class="tech-tag">ETL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 11: WDI Capstone -->
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-number">PROJECT 11</div>
+                        <h3 class="project-title">Digital Connectivity & Economic Development in Africa</h3>
+                        <p class="project-desc">
+                            End-to-end analytics capstone using World Bank World Development Indicators to
+                            examine digital connectivity and its relationship with economic development and
+                            infrastructure across African countries from 2000 to 2024.
+                        </p>
+                    </div>
+                    <div class="project-links">
+                        <a href="README(2).md" class="project-link primary">
+                            <i class="fas fa-file-code"></i> View Project
+                        </a>
+                        <a href="https://github.com/Mojalefa-04" target="_blank" class="project-link secondary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div class="metric-value">2000–2024</div>
+                            <div class="metric-label">Analysis Period</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">Indicators</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">Africa</div>
+                            <div class="metric-label">Geographic Scope</div>
+                        </div>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-item"><i class="fas fa-wifi"></i><p><strong>Connectivity:</strong> Internet usage and mobile subscriptions are central indicators.</p></div>
+                        <div class="insight-item"><i class="fas fa-bolt"></i><p><strong>Infrastructure:</strong> Electricity access is examined alongside digital connectivity.</p></div>
+                        <div class="insight-item"><i class="fas fa-chart-line"></i><p><strong>Development:</strong> GDP per capita and unemployment provide economic context.</p></div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span><span class="tech-tag">World Bank WDI</span><span class="tech-tag">API</span>
+                        <span class="tech-tag">Data Pipeline</span><span class="tech-tag">Power BI</span><span class="tech-tag">EDA</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Let's Build Something <span class="gradient-text">Together</span></h2>
+                <p class="section-desc">
+                    I'm actively seeking junior data science roles and internships. 
+                    If my work resonates with your team's needs, I'd love to connect.
+                </p>
+            </div>
+            <div class="contact-card reveal">
+                <h3>Ready to Collaborate?</h3>
+                <p>Whether it's a full-time role, internship, or freelance project — I'm eager to contribute and grow.</p>
+                <div class="contact-links">
+                    <a href="mailto:progresmokhathi@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        Email Me
+                    </a>
+                    <a href="https://github.com/Mojalefa-04" target="_blank" class="contact-link">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/mojalefa-mokhathi-81540224a" target="_blank" class="contact-link">
+                        <i class="fab fa-linkedin"></i>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built with <span class="heart">♥</span> by Mojalefa Mokhathi &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Navbar scroll effect
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.8)';
+            }
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'var(--bg-secondary)';
+            navLinks.style.padding = '1rem 2rem';
+            navLinks.style.borderBottom = '1px solid var(--border)';
+        }
+    </script>
+</body>
+</html>
